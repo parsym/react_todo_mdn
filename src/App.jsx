@@ -2,6 +2,10 @@ import Todo from "./components/Todo";
 import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
 
+function addTask(name) {
+  alert(name);
+}
+
 function App(props) {
 	const taskList = props.tasks?.map((task) => (
 		<Todo 
@@ -14,11 +18,11 @@ function App(props) {
   return (
     <div className="todoapp stack-large">
       <h1>TodoMatic</h1>
-      <Form />
+      <Form addTask={addTask}/>
       <div className="filters btn-group stack-exception">
-        <FilterButton/>
-				<FilterButton/>
-				<FilterButton/>
+        <FilterButton name="filter_1"/>
+				<FilterButton name="filter_2"/>
+				<FilterButton name="filter_3"/>
       </div>
       <h2 id="list-heading">3 tasks remaining</h2>
       <ul
